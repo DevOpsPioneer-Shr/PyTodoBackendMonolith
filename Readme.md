@@ -37,6 +37,8 @@ cd <repository_directory>
 ## Step 2: Update Connection String
 
 Edit the `app.py` file to update the `connection_string` (change ODBC Driver 18 to 17) variable with the appropriate connection details for your SQL Server database.
+
+
 example- 
 connection_string = "Driver={ODBC Driver 17 for SQL Server};Server=tcp:todoserverdb.database.windows.net,1433;Database=tododb;Uid=vikram;Pwd=todo@0202;Encrypt=yes;Trus>
 
