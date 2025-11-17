@@ -1,3 +1,5 @@
+
+
 # Running the Python Application on Azure VM
 
 This guide will walk you through the process running a Python application using FastAPI, which interacts with a Microsoft SQL Server database using PyODBC.
@@ -13,6 +15,15 @@ Before getting started, make sure you have the following prerequisites installed
     }
 - Python
 - pip
+# configure SQL 
+   create SQL server with db
+   run below query in DB....
+   
+   CREATE TABLE Tasks (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    Title NVARCHAR(255),
+    Description NVARCHAR(MAX)
+);
 
 ## Step 1: Clone the Repository
 
@@ -25,7 +36,7 @@ cd <repository_directory>
 
 ## Step 2: Update Connection String
 
-Edit the `app.py` file to update the `connection_string` variable with the appropriate connection details for your SQL Server database.
+Edit the `app.py` file to update the `connection_string` (change ODBC Driver 18 to 17) variable with the appropriate connection details for your SQL Server database.
 
 ## Step 3: Run Below Commands to make the application running
 
@@ -34,14 +45,14 @@ To Run the Application, open a terminal, navigate to the project directory, and 
 ```bash
 
 sudo su
-apt-get update && apt-get install -y curl gnupg2 unixodbc unixodbc-dev
 
-curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor -o /usr/share/keyrings/microsoft.gpg && \
-    echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft.gpg] https://packages.microsoft.com/debian/12/prod bookworm main" \
+curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add -
+
+curl https://packages.microsoft.com/config/ubuntu/20.04/prod.list \
     > /etc/apt/sources.list.d/mssql-release.list
-
-apt-get update && ACCEPT_EULA=Y apt-get install -y msodbcsql18
-
+sapt-get update
+ACCEPT_EULA=Y apt-get install -y msodbcsql17
+apt-get install -y unixodbc-dev
 pip install -r requirements.txt
 
 uvicorn app:app --host 0.0.0.0 --port 8000
